@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "moe-router"
+version = "0.1.0"
+description = "Fused Mixture-of-Experts dispatch kernel for LLM inference"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "moe-router contributors"},
+]
+dependencies = [
+    "torch>=2.1.0",
+    "triton>=2.2.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-benchmark>=4.0",
+]
+bench = [
+    "matplotlib>=3.7",
+    "pandas>=2.0",
+    "jupyter>=1.0",
+    "tabulate>=0.9",
+]
+
+[tool.setuptools.packages.find]
+include = ["moe_router*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
